@@ -1,112 +1,852 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="si" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FrameCraft LK — Custom Photo Frames</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #f59e0b;
-      --accent-2: #10b981;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
-    header {
-      padding: 28px 18px; text-align: center;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border-bottom: 1px solid #334155;
-    }
-    header h1 { margin: 0 0 8px; font-size: 1.9rem; color: var(--accent); }
-    .offers {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px; max-width: 1000px; margin: 20px auto; padding: 0 16px;
-    }
-    .offer-card {
-      background: #172554; border: 1px solid #3b82f6; border-radius: 12px; padding: 14px;
-    }
-    .offer-card strong { color: #93c5fd; display: block; margin-bottom: 4px; }
-    .container {
-      max-width: 1000px; margin: 0 auto 48px; padding: 0 16px;
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px;
-    }
-    @media (max-width: 820px) { .container { grid-template-columns: 1fr; } }
-    .panel {
-      background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 20px;
-    }
-    h2 { margin-top: 0; font-size: 1.2rem; color: var(--accent); }
-    label { display: block; margin: 12px 0 6px; font-size: 0.92rem; color: #e2e8f0; }
-    select, input, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid #475569; background: #0f172a; color: var(--text);
-    }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .summary-box {
-      background: #0f172a; border: 1px dashed #64748b; border-radius: 12px;
-      padding: 14px; margin-top: 16px;
-    }
-    .line { display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.95rem; }
-    .total { font-size: 1.2rem; font-weight: 700; color: var(--accent-2); border-top: 1px solid #334155; padding-top: 8px; }
-    .warn { color: #fbbf24; font-size: 0.85rem; margin-top: 8px; }
-    button {
-      width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 12px;
-      background: var(--accent-2); color: #052e16; font-weight: 700; font-size: 1rem; cursor: pointer;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid #334155; text-align: left; }
-    th { color: var(--accent); }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: #334155; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Frame Hub | ඔබේ මතකයන් සුන්දරව රාමු කරන්න</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sinhala: ['"Noto Sans Sinhala"', 'sans-serif'],
+                        sans: ['"Poppins"', '"Noto Sans Sinhala"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            cream: '#FDFBF7',
+                            gold: '#D97706',
+                            goldDark: '#B45309',
+                            goldLight: '#FEF3C7',
+                            charcoal: '#1F2937',
+                            muted: '#6B7280',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1F2937;
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+        }
+        .font-num {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D97706;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B45309;
+        }
+        /* Card hover animation */
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(180, 83, 9, 0.15);
+        }
+        /* Glassmorphism Nav */
+        .glass-nav {
+            background: rgba(253, 251, 247, 0.92);
+            backdrop-filter: blur(10px);
+        }
+        /* Toast notification animation */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-show {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+    </style>
 </head>
-<body>
-  <header>
-    <h1>FrameCraft LK</h1>
-    <p>Crystal Laminate • Glass • Flymount Photo Frames — සාධාරණ මිලට &amp; ආරක්ෂිතව</p>
-  </header>
+<body class="antialiased selection:bg-amber-200 selection:text-amber-900">
 
-  <section class="offers">
-    <div class="offer-card">
-      <strong>🎁 Duo Frame Offer</strong>
-      ඕඩරයක Frames 2ක් ගන්න — Rs. 200 ක් අඩුවෙන්!
+    <!-- Top Announcement Bar -->
+    <div class="bg-amber-700 text-amber-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <i class="fa-solid fa-truck-fast mr-1.5"></i>
+        විශේෂ දීමනාව: ෆ්‍රේම් 2ක් හෝ ඊට වැඩියෙන් ඇණවුම් කරන්නන්ට <span class="font-bold underline decoration-amber-300">එක් ඩිලිවරි ගාස්තුවක් පමණයි!</span>
     </div>
-    <div class="offer-card">
-      <strong>🚚 50% Courier Relief</strong>
-      Frames 3+ හෝ Rs. 5,500+ ඕඩර් වලට Courier ගාස්තුවෙන් 50% Off.
-    </div>
-    <div class="offer-card">
-      <strong>🎀 Gift Ready Add-on</strong>
-      +Rs. 250 කට Gift wrap + Custom note card.
-    </div>
-  </section>
 
-  <main class="container">
-    <section class="panel">
-      <h2>ඕඩරය සකසන්න (Order Builder)</h2>
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-amber-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-image text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-num font-bold text-lg sm:text-xl tracking-tight text-gray-900 leading-none">Gift Frame <span class="text-amber-600">Hub</span></span>
+                        <span class="text-[10px] sm:text-xs text-gray-500 mt-0.5">ඔබේ මතකයන් සුන්දරව රාමු කරන්න</span>
+                    </div>
+                </a>
 
-      <label>Frame වර්ගය</label>
-      <select id="type"></select>
+                <!-- Desktop Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+                    <a href="#home" class="hover:text-amber-600 transition">ප්‍රධාන පිටුව</a>
+                    <a href="#offers" class="hover:text-amber-600 transition">විශේෂ දීමනා</a>
+                    <a href="#products" class="hover:text-amber-600 transition">ෆ්‍රේම් වර්ග</a>
+                    <a href="#contact" class="hover:text-amber-600 transition">සම්බන්ධ වන්න</a>
+                </nav>
 
-      <div class="row">
-        <div>
-          <label>Size</label>
-          <select id="size"></select>
+                <!-- Cart & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openCart()" class="relative inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-sm font-medium shadow-md hover:shadow-lg transition cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="hidden sm:inline">කාට් එක</span>
+                        <span id="cart-badge" class="font-num bg-white text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center shadow-sm">0</span>
+                    </button>
+                </div>
+            </div>
         </div>
-        <div>
-          <label>Quantity</label>
-          <input type="number" id="qty" min="1" value="1" />
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-amber-50/70 via-[#FDFBF7] to-[#FDFBF7] py-12 sm:py-20 lg:py-24">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-amber-200/30 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-orange-200/20 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-amber-100/80 border border-amber-200 text-amber-800 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium">
+                        <i class="fa-solid fa-award text-amber-600"></i>
+                        <span>උසස්ම තත්ත්වයේ ඡායාරූප රාමු (Best Quality Frames)</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+                        ඔබේ ආදරණීය මතකයන් <br class="hidden sm:block">
+                        <span class="text-amber-600">සදාකාලිකව</span> සුරකින්න
+                    </h1>
+
+                    <p class="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <strong>Cristel Laminate</strong>, <strong>Glass Frame</strong> සහ නවීනතම <strong>Flymount Frame</strong> ඔබේ නිවසේ අලංකාරයට හෝ ආදරණීයයන්ට තෑග්ගක් ලෙස දීමට දැන්ම ඇණවුම් කරන්න. දිවයින පුරා ආරක්ෂිතව බෙදා හැරීමේ පහසුකම්!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-7 py-3.5 rounded-xl font-semibold shadow-lg shadow-amber-600/20 transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>ෆ්‍රේම් වර්ග බලන්න</span>
+                        </a>
+                        <a href="#offers" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-50 text-amber-700 border border-amber-200 px-7 py-3.5 rounded-xl font-semibold shadow-sm transition">
+                            <i class="fa-solid fa-gift"></i>
+                            <span>විශේෂ දීමනා (Offers)</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-amber-100/80 max-w-lg mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <div class="text-amber-600 text-lg sm:text-xl mb-1"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="text-xs sm:text-sm font-semibold text-gray-800">ආරක්ෂිත ඇසුරුම</div>
+                            <div class="text-[11px] text-gray-500">100% Safe Packing</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-amber-600 text-lg sm:text-xl mb-1"><i class="fa-solid fa-truck"></i></div>
+                            <div class="text-xs sm:text-sm font-semibold text-gray-800">දිවයින පුරා ඩිලිවරි</div>
+                            <div class="text-[11px] text-gray-500">Cash on Delivery</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-amber-600 text-lg sm:text-xl mb-1"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                            <div class="text-xs sm:text-sm font-semibold text-gray-800">සාධාරණ මිල</div>
+                            <div class="text-[11px] text-gray-500">Best Price Guarantee</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Showcase (SVG Illustration / Styled Frames) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square flex items-center justify-center">
+                        <!-- Background Frame -->
+                        <div class="absolute top-6 left-4 w-44 h-56 bg-white p-3 rounded-lg shadow-xl border-4 border-gray-800 transform -rotate-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-full h-full bg-gradient-to-br from-amber-100 to-orange-50 rounded flex flex-col items-center justify-center p-2">
+                                <i class="fa-solid fa-heart text-4xl text-amber-500/80 mb-2"></i>
+                                <span class="font-num text-xs font-semibold text-amber-900">Cristel Laminate</span>
+                                <span class="text-[10px] text-amber-700 mt-0.5">Waterproof & Glossy</span>
+                            </div>
+                        </div>
+                        <!-- Foreground Main Frame -->
+                        <div class="relative z-10 w-52 h-64 bg-white p-3.5 rounded-lg shadow-2xl border-[6px] border-amber-700 transform rotate-3 flex flex-col items-center justify-center text-center">
+                            <div class="w-full h-full bg-gradient-to-br from-gray-900 to-gray-800 rounded flex flex-col items-center justify-center p-4 text-white">
+                                <i class="fa-solid fa-camera-retro text-5xl text-amber-400 mb-3"></i>
+                                <span class="font-num text-sm font-bold tracking-wide">Gift Frame Hub</span>
+                                <span class="text-[11px] text-amber-200 mt-1">Premium Quality</span>
+                                <div class="mt-4 px-3 py-1 bg-amber-600/30 border border-amber-400/40 rounded-full text-[10px] font-num">
+                                    Starts from Rs. 600
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Floating Offer Sticker -->
+                        <div class="absolute bottom-8 right-4 z-20 bg-red-600 text-white px-4 py-2 rounded-2xl shadow-lg transform rotate-6 text-center">
+                            <div class="text-[10px] uppercase tracking-wider font-semibold">Hot Offer</div>
+                            <div class="font-num font-bold text-sm">Free Delivery*</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
+    </section>
 
-      <label>Delivery ක්‍රමය</label>
-      <select id="deliveryMode">
-        <option value="courier">Courier Delivery</option>
-        <option value="pickup">Pickup / Local Hand-Delivery (Rs. 0)</option>
-      </select>
+    <!-- Special Offers Section -->
+    <section id="offers" class="py-12 sm:py-16 bg-amber-50/50 border-y border-amber-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Special Deals</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-gray-900 mt-1">විශේෂ දීමනා (Offers)</h2>
+                <p class="text-gray-600 text-sm sm:text-base mt-2">අපගේ පාරිභෝගිකයින් වෙනුවෙන්ම සකසන ලද වාසිදායක පැකේජ් කිහිපයක්</p>
+            </div>
 
-      <label><input type="checkbox" id="giftWrap" style="width:auto; margin-right:6px;" /> Gift Wrap + Note Card (+Rs. 250)</label>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Offer 1: Couple Combo -->
+                <div class="product-card bg-white rounded-2xl p-6 border border-amber-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-4 right-4 bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full">
+                        රු. 300 ක් ඉතිරි!
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Couple / Combo Pack</h3>
+                        <p class="text-sm text-gray-600 mt-1">8×12 Cristel Laminate ෆ්‍රේම් 2ක් + <span class="text-amber-700 font-semibold">නොමිලේ Gift Wrapping!</span></p>
+                        <div class="mt-4 flex items-baseline gap-2 font-num">
+                            <span class="text-2xl font-bold text-amber-600">Rs. 3,200</span>
+                            <span class="text-sm text-gray-400 line-through">Rs. 3,500</span>
+                        </div>
+                        <div class="mt-2 inline-flex items-center gap-1.5 text-xs text-gray-500">
+                            <i class="fa-solid fa-truck text-amber-600"></i>
+                            <span>ඩිලිවරි ගාස්තුව: Rs. 450 (2ටම එක ගාස්තුවයි)</span>
+                        </div>
+                    </div>
+                    <button onclick="addToCart('offer-couple')" class="mt-6 w-full bg-amber-600 hover:bg-amber-700 text-white py-2.5 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Offer එක කාට් එකට දාන්න</span>
+                    </button>
+                </div>
 
-      <label>පාරිභෝගික නම &amp; දුරකථන අංකය</label>
-      <input type="text" id="customer" placeholder="උදා: Kasun - 077XXXX
+                <!-- Offer 2: Family Wall Set -->
+                <div class="product-card bg-gradient-to-br from-amber-600 to-amber-800 text-white rounded-2xl p-6 shadow-lg relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-4 right-4 bg-white text-amber-800 text-xs font-bold px-3 py-1 rounded-full shadow">
+                        BEST VALUE
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-white/20 text-white flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-people-roof"></i>
+                        </div>
+                        <h3 class="text-lg font-bold">Family Wall Set</h3>
+                        <p class="text-sm text-amber-100 mt-1">Flymount 8×10 + 8×12 + 10×15 (3D Floating Frame 3ක කට්ටලය)</p>
+                        <div class="mt-4 flex items-baseline gap-2 font-num">
+                            <span class="text-2xl font-bold text-white">Rs. 5,200</span>
+                            <span class="text-sm text-amber-200/80 line-through">Rs. 5,650</span>
+                        </div>
+                        <div class="mt-2 inline-flex items-center gap-1.5 text-xs bg-white/20 px-2.5 py-1 rounded-full text-white font-medium">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <span>දිවයින පුරා ඩිලිවරි සම්පූර්ණයෙන්ම නොමිලේ!</span>
+                        </div>
+                    </div>
+                    <button onclick="addToCart('offer-family')" class="mt-6 w-full bg-white hover:bg-amber-50 text-amber-800 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 shadow cursor-pointer">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Offer එක කාට් එකට දාන්න</span>
+                    </button>
+                </div>
+
+                <!-- Offer 3: Delivery Saver Info -->
+                <div class="product-card bg-white rounded-2xl p-6 border border-amber-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-green-100 text-green-700 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Delivery Saver Offer</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                            ඩිලිවරි කළ හැකි ඕනෑම ෆ්‍රේම් <strong>2ක් හෝ ඊට වැඩියෙන්</strong> එකවර ඇණවුම් කරන විට, ඔබ ගෙවිය යුත්තේ <span class="text-green-700 font-semibold">එක් ඩිලිවරි ගාස්තුවක් පමණි!</span>
+                        </p>
+                        <div class="mt-4 p-3 bg-green-50 border border-green-100 rounded-xl text-xs text-green-800">
+                            <i class="fa-solid fa-circle-info mr-1"></i>
+                            කාට් එකට ෆ්‍රේම් එකතු කරන විට මෙම වට්ටම ස්වයංක්‍රීයව (Automatically) ගණනය වේ.
+                        </div>
+                    </div>
+                    <a href="#products" class="mt-6 w-full bg-gray-900 hover:bg-gray-800 text-white py-2.5 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        <span>ෆ්‍රේම් තෝරන්න</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Catalog Section -->
+    <section id="products" class="py-12 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Our Collection</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-gray-900 mt-1">අපගේ ෆ්‍රේම් වර්ග සහ මිල ගණන්</h2>
+                <p class="text-gray-600 text-sm sm:text-base mt-2">ඔබට අවශ්‍ය ෆ්‍රේම් වර්ගය සහ ප්‍රමාණය තෝරා කාට් එකට එක් කරන්න.</p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+                <button onclick="filterProducts('all')" data-filter="all" class="filter-btn active-tab px-5 py-2.5 rounded-full text-sm font-medium transition cursor-pointer bg-amber-600 text-white shadow-md">
+                    සියල්ල (All)
+                </button>
+                <button onclick="filterProducts('cristel')" data-filter="cristel" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition cursor-pointer bg-white text-gray-700 border border-gray-200 hover:border-amber-400">
+                    Cristel Laminate
+                </button>
+                <button onclick="filterProducts('glass')" data-filter="glass" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition cursor-pointer bg-white text-gray-700 border border-gray-200 hover:border-amber-400">
+                    Glass Frame
+                </button>
+                <button onclick="filterProducts('flymount')" data-filter="flymount" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition cursor-pointer bg-white text-gray-700 border border-gray-200 hover:border-amber-400">
+                    Flymount Frame
+                </button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-gray-900 text-gray-300 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gray-800">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-amber-600 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-image"></i>
+                        </div>
+                        <span class="font-num font-bold text-xl text-white">Gift Frame <span class="text-amber-500">Hub</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        ඔබේ ආදරණීය ඡායාරූප උසස්ම ප්‍රමිතියෙන් සහ සාධාරණ මිලකට රාමු කර ගැනීමට අපව අමතන්න. දිවයින පුරා ආරක්ෂිත කුරියර් සේවාව.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">වැදගත් තොරතුරු</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-amber-500 mt-1"></i>
+                            <span>Cristel Laminate සහ Flymount ෆ්‍රේම් දිවයින පුරා ඩිලිවරි කළ හැක.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-orange-500 mt-1"></i>
+                            <span>10×12 සහ ඊට වැඩි Glass Frame වීදුරු ආරක්ෂාව හේතුවෙන් ඩිලිවරි නොකෙරේ (පැමිණ ලබාගත හැක).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">ඇණවුම් කිරීමට</h4>
+                    <p class="text-sm text-gray-400 mb-3">
+                        වෙබ් අඩවියේ කාට් එක හරහා පහසුවෙන්ම WhatsApp මගින් ඔබේ ඇණවුම එවන්න.
+                    </p>
+                    <button onclick="openCart()" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>කාට් එක විවෘත කරන්න</span>
+                    </button>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-gray-500 font-num">
+                &copy; 2026 Gift Frame Hub. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Slide-Over Drawer -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="closeCart()" class="absolute inset-0 bg-black/50 backdrop-blur-xs transition-opacity"></div>
+
+        <!-- Drawer Content -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-amber-50/50">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping text-amber-600 text-lg"></i>
+                    <h3 class="font-bold text-gray-900 text-lg">ඔබේ කාට් එක</h3>
+                </div>
+                <button onclick="closeCart()" class="w-9 h-9 rounded-full hover:bg-gray-200 flex items-center justify-center text-gray-600 transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-6">
+                <!-- Cart Items Container -->
+                <div id="cart-items-container" class="space-y-3">
+                    <!-- Dynamic items -->
+                </div>
+
+                <!-- Summary Box -->
+                <div id="cart-summary" class="hidden bg-amber-50/60 border border-amber-100 rounded-2xl p-4 space-y-2 text-sm">
+                    <div class="flex justify-between text-gray-600">
+                        <span>උප එකතුව (Subtotal)</span>
+                        <span id="summary-subtotal" class="font-num font-semibold text-gray-900">Rs. 0</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span>ඩිලිවරි ගාස්තුව (Delivery)</span>
+                        <span id="summary-delivery" class="font-num font-semibold text-gray-900">Rs. 0</span>
+                    </div>
+                    <div id="delivery-note-box" class="text-[11px] pt-1"></div>
+                    <div class="border-t border-amber-200/70 pt-2 mt-2 flex justify-between text-base font-bold text-gray-900">
+                        <span>මුළු මුදල (Total)</span>
+                        <span id="summary-total" class="font-num text-amber-700 text-lg">Rs. 0</span>
+                    </div>
+                </div>
+
+                <!-- Order Form -->
+                <form id="order-form" onsubmit="submitOrder(event)" class="hidden space-y-3.5 pt-2 border-t border-gray-100">
+                    <h4 class="font-bold text-gray-900 text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-pen text-amber-600"></i>
+                        <span>ඇණවුම්කරුගේ විස්තර</span>
+                    </h4>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ඔබේ නම (Name) *</label>
+                        <input type="text" id="cust-name" required placeholder="උදා: කසුන් පෙරේරා" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">දුරකථන අංකය (Phone / WhatsApp) *</label>
+                        <input type="tel" id="cust-phone" required placeholder="07X XXX XXXX" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none font-num">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ලිපිනය සහ නගරය (Address & City) *</label>
+                        <textarea id="cust-address" required rows="2" placeholder="ඩිලිවරි කිරීමට අවශ්‍ය ලිපිනය..." class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ගෙවීම් ක්‍රමය (Payment Method)</label>
+                        <select id="cust-payment" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none bg-white">
+                            <option value="Cash on Delivery (භාණ්ඩ ලැබුණු පසු ගෙවීම)">Cash on Delivery (භාණ්ඩ ලැබුණු පසු ගෙවීම)</option>
+                            <option value="Bank Transfer (බැංකු තැන්පතු)">Bank Transfer (බැංකු තැන්පතු)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">විශේෂ සටහන් (Gift Note / Optional)</label>
+                        <input type="text" id="cust-note" placeholder="උදා: Birthday Gift wrapping දාන්න" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none">
+                    </div>
+
+                    <button type="submit" class="w-full mt-2 bg-green-600 hover:bg-green-700 text-white py-3.5 rounded-xl font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>WhatsApp හරහා ඇණවුම් කරන්න</span>
+                    </button>
+                    <p class="text-[11px] text-gray-500 text-center">
+                        බොත්තම ඔබූ විට WhatsApp විවෘත වේ. ඔබේ ඡායාරූපය එතැනින් එවිය හැක.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Message Modal (No alert()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeConfirmModal()" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+        <div class="relative bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">ඇණවුම සූදානම්!</h3>
+            <p class="text-sm text-gray-600 mt-2">
+                ඔබේ ඇණවුම් විස්තර WhatsApp හරහා යැවීමට පහත බොත්තම ඔබන්න. (ඔබට රාමු කිරීමට අවශ්‍ය ඡායාරූපයද WhatsApp හරහාම එවන්න).
+            </p>
+            <div class="mt-5 space-y-2.5">
+                <a id="wa-direct-link" href="#" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold text-sm transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>WhatsApp වෙත යන්න</span>
+                </a>
+                <button onclick="copyOrderText()" class="w-full inline-flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-800 py-2.5 rounded-xl font-medium text-xs transition cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>විස්තර Copy කරගන්න</span>
+                </button>
+                <button onclick="closeConfirmModal()" class="w-full text-gray-500 hover:text-gray-700 text-xs pt-2 cursor-pointer">
+                    වසන්න (Close)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-gray-900 text-white px-5 py-3 rounded-full shadow-xl text-sm flex items-center gap-2.5 whitespace-nowrap">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toast-msg">කාට් එකට එක් කරන ලදී!</span>
+    </div>
+
+    <script>
+        // ============================================================
+        // BUSINESS WHATSAPP NUMBER (Replace with your real number!)
+        // Format: 947XXXXXXXX (No '+' or spaces)
+        // ============================================================
+        const WHATSAPP_NUMBER = "94771234567";
+
+        // ============================================================
+        // PRODUCT CATALOG (Fair Selling Prices - No raw cost shown)
+        // ============================================================
+        const PRODUCTS = [
+            // --- Cristel Laminate Frames ---
+            { id: 'cl-6x4', category: 'cristel', categoryName: 'Cristel Laminate Frame', size: '6×4', price: 850, delivery: 450, pickupOnly: false, desc: 'Waterproof, glossy finish' },
+            { id: 'cl-6x8', category: 'cristel', categoryName: 'Cristel Laminate Frame', size: '6×8', price: 1100, delivery: 450, pickupOnly: false, desc: 'Waterproof, glossy finish' },
+            { id: 'cl-8x10', category: 'cristel', categoryName: 'Cristel Laminate Frame', size: '8×10', price: 1600, delivery: 450, pickupOnly: false, desc: 'Waterproof, glossy finish' },
+            { id: 'cl-8x12', category: 'cristel', categoryName: 'Cristel Laminate Frame', size: '8×12', price: 1750, delivery: 450, pickupOnly: false, desc: 'Most popular gift size' },
+            { id: 'cl-10x15', category: 'cristel', categoryName: 'Cristel Laminate Frame', size: '10×15', price: 2350, delivery: 550, pickupOnly: false, desc: 'Large wall frame' },
+            { id: 'cl-12x18', category: 'cristel', categoryName: 'Cristel Laminate Frame', size: '12×18', price: 2950, delivery: 550, pickupOnly: false, desc: 'Extra large glossy frame' },
+
+            // --- Glass Frames ---
+            { id: 'gl-6x4', category: 'glass', categoryName: 'Glass Frame', size: '6×4', price: 600, delivery: 350, pickupOnly: false, desc: 'Classic clear glass' },
+            { id: 'gl-5x7', category: 'glass', categoryName: 'Glass Frame', size: '5×7', price: 750, delivery: 350, pickupOnly: false, desc: 'Tabletop & wall mount' },
+            { id: 'gl-6x8', category: 'glass', categoryName: 'Glass Frame', size: '6×8', price: 850, delivery: 350, pickupOnly: false, desc: 'Classic clear glass' },
+            { id: 'gl-8x10', category: 'glass', categoryName: 'Glass Frame', size: '8×10', price: 1150, delivery: 450, pickupOnly: false, desc: 'Elegant wooden look' },
+            { id: 'gl-8x12', category: 'glass', categoryName: 'Glass Frame', size: '8×12', price: 1250, delivery: 450, pickupOnly: false, desc: 'Popular standard size' },
+            { id: 'gl-10x12', category: 'glass', categoryName: 'Glass Frame', size: '10×12', price: 1400, delivery: 0, pickupOnly: true, desc: 'පැමිණ ලබාගත හැක' },
+            { id: 'gl-10x15', category: 'glass', categoryName: 'Glass Frame', size: '10×15', price: 1500, delivery: 0, pickupOnly: true, desc: 'පැමිණ ලබාගත හැක' },
+            { id: 'gl-12x15', category: 'glass', categoryName: 'Glass Frame', size: '12×15', price: 1950, delivery: 0, pickupOnly: true, desc: 'පැමිණ ලබාගත හැක' },
+            { id: 'gl-12x18', category: 'glass', categoryName: 'Glass Frame', size: '12×18', price: 2150, delivery: 0, pickupOnly: true, desc: 'පැමිණ ලබාගත හැක' },
+            { id: 'gl-16x24', category: 'glass', categoryName: 'Glass Frame', size: '16×24', price: 4900, delivery: 0, pickupOnly: true, desc: 'Wedding / Large size' },
+            { id: 'gl-20x30', category: 'glass', categoryName: 'Glass Frame', size: '20×30', price: 7800, delivery: 0, pickupOnly: true, desc: 'Poster size premium' },
+
+            // --- Flymount Frames ---
+            { id: 'fm-8x10', category: 'flymount', categoryName: 'Flymount Frame', size: '8×10', price: 1550, delivery: 450, pickupOnly: false, desc: '3D floating frameless look' },
+            { id: 'fm-8x12', category: 'flymount', categoryName: 'Flymount Frame', size: '8×12', price: 1850, delivery: 450, pickupOnly: false, desc: 'Lightweight & modern' },
+            { id: 'fm-10x15', category: 'flymount', categoryName: 'Flymount Frame', size: '10×15', price: 2250, delivery: 450, pickupOnly: false, desc: 'Stylish wall decor' },
+            { id: 'fm-12x18', category: 'flymount', categoryName: 'Flymount Frame', size: '12×18', price: 3450, delivery: 450, pickupOnly: false, desc: 'Statement wall piece' },
+        ];
+
+        // --- Special Offers (Treated as items for easy cart calculation) ---
+        const OFFERS = [
+            {
+                id: 'offer-couple',
+                category: 'offer',
+                categoryName: 'Special Offer',
+                size: 'Couple Pack (8×12 × 2)',
+                price: 3200,
+                delivery: 450,
+                pickupOnly: false,
+                freeDelivery: false,
+                desc: 'Cristel Laminate 2 + Free Gift Wrap'
+            },
+            {
+                id: 'offer-family',
+                category: 'offer',
+                categoryName: 'Special Offer',
+                size: 'Family Wall Set (3 Frames)',
+                price: 5200,
+                delivery: 0,
+                pickupOnly: false,
+                freeDelivery: true,
+                desc: 'Flymount 8×10 + 8×12 + 10×15 (Free Delivery)'
+            }
+        ];
+
+        const ALL_ITEMS_MAP = [...PRODUCTS, ...OFFERS].reduce((acc, item) => {
+            acc[item.id] = item;
+            return acc;
+        }, {});
+
+        // State
+        let cart = [];
+        let lastGeneratedOrderText = "";
+
+        // Format currency helper
+        function formatRs(num) {
+            return 'Rs. ' + num.toLocaleString('en-LK');
+        }
+
+        // Render Products Grid
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(item => {
+                // Visual icon/color per category
+                let badgeClass = 'bg-amber-100 text-amber-800';
+                let icon = 'fa-gem';
+                if (item.category === 'glass') {
+                    badgeClass = 'bg-sky-100 text-sky-800';
+                    icon = 'fa-square';
+                } else if (item.category === 'flymount') {
+                    badgeClass = 'bg-purple-100 text-purple-800';
+                    icon = 'fa-layer-group';
+                }
+
+                const deliveryBadge = item.pickupOnly
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-red-50 text-red-700 border border-red-200 px-2.5 py-1 rounded-full">
+                         <i class="fa-solid fa-store"></i> ඩිලිවරි නැත (Pickup Only)
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1 text-[11px] font-medium bg-green-50 text-green-700 border border-green-200 px-2.5 py-1 rounded-full font-num">
+                         <i class="fa-solid fa-truck"></i> Delivery: ${formatRs(item.delivery)}
+                       </span>`;
+
+                return `
+                <div class="product-card bg-white rounded-2xl border border-amber-100/80 shadow-sm p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full ${badgeClass}">
+                                <i class="fa-solid ${icon}"></i>
+                                ${item.categoryName.replace(' Frame', '')}
+                            </span>
+                            <span class="font-num font-bold text-lg text-gray-900 bg-gray-100 px-2.5 py-0.5 rounded-lg">${item.size}"</span>
+                        </div>
+
+                        <!-- Mini Visual Frame Preview -->
+                        <div class="h-28 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50/40 border border-amber-100 flex items-center justify-center mb-4">
+                            <div class="border-[5px] ${item.category === 'flymount' ? 'border-gray-900 shadow-lg' : item.category === 'glass' ? 'border-amber-800/80' : 'border-amber-600'} bg-white px-4 py-3 rounded shadow-sm text-center">
+                                <div class="font-num font-bold text-gray-800 text-sm">${item.size}</div>
+                                <div class="text-[9px] text-gray-400 uppercase tracking-wider mt-0.5">${item.category}</div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-500 mb-3">${item.desc}</p>
+                        <div class="mb-3">${deliveryBadge}</div>
+                    </div>
+
+                    <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-[10px] text-gray-400 uppercase">මිල</div>
+                            <div class="font-num font-bold text-xl text-amber-700">${formatRs(item.price)}</div>
+                        </div>
+                        <button onclick="addToCart('${item.id}')" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>එක් කරන්න</span>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // Filter Tab Handler
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active-tab px-5 py-2.5 rounded-full text-sm font-medium transition cursor-pointer bg-amber-600 text-white shadow-md';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition cursor-pointer bg-white text-gray-700 border border-gray-200 hover:border-amber-400';
+                }
+            });
+            renderProducts(category);
+        }
+
+        // Add item to cart
+        function addToCart(id) {
+            const existing = cart.find(i => i.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id, qty: 1 });
+            }
+            updateCartUI();
+            const item = ALL_ITEMS_MAP[id];
+            showToast(`${item.size} ${item.categoryName} කාට් එකට එක් කළා!`);
+        }
+
+        // Update Quantity
+        function changeQty(id, delta) {
+            const idx = cart.findIndex(i => i.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        // Smart Delivery Calculation & Cart UI Render
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+
+            const container = document.getElementById('cart-items-container');
+            const summary = document.getElementById('cart-summary');
+            const form = document.getElementById('order-form');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-gray-400">
+                        <i class="fa-solid fa-cart-arrow-down text-4xl mb-3 text-gray-300"></i>
+                        <p class="text-sm font-medium text-gray-600">ඔබේ කාට් එක හිස්!</p>
+                        <p class="text-xs mt-1">කරුණාකර ඔබට අවශ්‍ය ෆ්‍රේම් තෝරා එක් කරන්න.</p>
+                    </div>`;
+                summary.classList.add('hidden');
+                form.classList.add('hidden');
+                return;
+            }
+
+            summary.classList.remove('hidden');
+            form.classList.remove('hidden');
+
+            let subtotal = 0;
+            let maxDelivery = 0;
+            let hasFreeDeliveryOffer = false;
+            let hasPickupOnly = false;
+            let deliverableCount = 0;
+
+            container.innerHTML = cart.map(entry => {
+                const item = ALL_ITEMS_MAP[entry.id];
+                const lineTotal = item.price * entry.qty;
+                subtotal += lineTotal;
+
+                if (item.freeDelivery) hasFreeDeliveryOffer = true;
+                if (item.pickupOnly) {
+                    hasPickupOnly = true;
+                } else if (!item.freeDelivery) {
+                    deliverableCount += entry.qty;
+                    if (item.delivery > maxDelivery) {
+                        maxDelivery = item.delivery;
+                    }
+                }
+
+                return `
+                <div class="flex items-center justify-between gap-3 bg-gray-50 border border-gray-100 rounded-xl p-3">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-xs font-semibold text-amber-700">${item.categoryName}</div>
+                        <div class="font-num font-bold text-sm text-gray-900 truncate">${item.size}</div>
+                        <div class="font-num text-xs text-gray-600">${formatRs(item.price)} × ${entry.qty} = <span class="font-semibold text-gray-900">${formatRs(lineTotal)}</span></div>
+                        ${item.pickupOnly ? `<span class="text-[10px] text-red-600 font-semibold"><i class="fa-solid fa-store"></i> Pickup Only</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-gray-200 hover:bg-gray-100 flex items-center justify-center text-gray-700 text-xs cursor-pointer">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="font-num text-sm font-bold w-5 text-center">${entry.qty}</span>
+                        <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-amber-600 hover:bg-amber-700 text-white flex items-center justify-center text-xs cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            // Final Delivery Fee Logic
+            let deliveryFee = hasFreeDeliveryOffer ? 0 : maxDelivery;
+            const noteBox = document.getElementById('delivery-note-box');
+            let notes = [];
+
+            if (hasFreeDeliveryOffer) {
+                notes.push(`<span class="text-green-700 font-semibold"><i class="fa-solid fa-gift"></i> Family Wall Set දීමනාව නිසා ඩිලිවරි නොමිලේ!</span>`);
+            } else if (deliverableCount >= 2 && deliveryFee > 0) {
+                notes.push(`<span class="text-green-700 font-semibold"><i class="fa-solid fa-check-double"></i> Delivery Saver Offer: ෆ්‍රේම් ${deliverableCount}ටම එක් ඩිලිවරි ගාස්තුවක් පමණයි!</span>`);
+            }
+            if (hasPickupOnly) {
+                notes.push(`<span class="text-red-600 font-medium"><i class="fa-solid fa-triangle-exclamation"></i> සැ.යු: Pickup Only ලෙස ඇති විශාල Glass Frame පැමිණ ලබාගත යුතුය.</span>`);
+            }
+            noteBox.innerHTML = notes.join('<br>');
+
+            const grandTotal = subtotal + deliveryFee;
+            document.getElementById('summary-subtotal').textContent = formatRs(subtotal);
+            document.getElementById('summary-delivery').textContent = deliveryFee === 0 ? 'නොමිලේ (Rs. 0)' : formatRs(deliveryFee);
+            document.getElementById('summary-total').textContent = formatRs(grandTotal);
+        }
+
+        // Open / Close Cart Drawer
+        function openCart() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('toast-show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-show');
+            }, 2500);
+        }
+
+        // Order Submission -> Generate WhatsApp Message
+        function submitOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const payment = document.getElementById('cust-payment').value;
+            const note = document.getElementById('cust-note').value.trim();
+
+            const subtotalText = document.getElementById('summary-subtotal').textContent;
+            const deliveryText = document.getElementById('summary-delivery').textContent;
+            const totalText = document.getElementById('summary-total').textContent;
+
+            let itemsList = cart.map((entry, idx) => {
+                const item = ALL_ITEMS_MAP[entry.id];
+                return `${idx + 1}. ${item.categoryName} (${item.size}) × ${entry.qty} = Rs. ${(item.price * entry.qty).toLocaleString()}${item.pickupOnly ? ' [Pickup Only]' : ''}`;
+            }).join('\n');
+
+            const message =
+`*🖼️ Gift Frame Hub - නව ඇණවුමක්*
+--------------------------------
+*පාරිභෝගිකයා:* ${name}
+*දුරකථන:* ${phone}
+*ලිපිනය:* ${address}
+*ගෙවීම් ක්‍රමය:* ${payment}
+${note ? `*සටහන:* ${note}\n` : ''}
+*ඇණවුම් කළ භාණ්ඩ:*
+${itemsList}
+
+--------------------------------
+උප එකතුව: ${subtotalText}
+ඩිලිවරි ගාස්තුව: ${deliveryText}
+*මුළු මුදල: ${totalText}*
+--------------------------------
+රාමු කිරීමට අවශ්‍ය ඡායාරූපය මම දැන් එවන්නම්.`;
+
+            lastGeneratedOrderText = message;
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            document.getElementById('wa-direct-link').href = waUrl;
+
+            closeCart();
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        // Copy fallback for iFrame environments
+        function copyOrderText() {
+            const temp = document.createElement('textarea');
+            temp.value = lastGeneratedOrderText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('ඇණවුම් විස්තර Copy කරගත්තා!');
+        }
+
+        // Initialize on Load
+        window.onload = function() {
+            renderProducts('all');
+            updateCartUI();
+        };
+    </script>
+</body>
+</html>
